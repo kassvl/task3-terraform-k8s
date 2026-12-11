@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your own values.
+render_api_key  = "rnd_REPLACE_ME"
+render_owner_id = "tea-REPLACE_ME"
