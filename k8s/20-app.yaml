@@ -49,6 +49,12 @@ spec:
                 secretKeyRef:
                   name: postgres-credentials
                   key: POSTGRES_PASSWORD
+          # Keep serving for a few seconds after termination starts, so the endpoint is removed
+          # from the Service before gunicorn stops accepting connections.
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           # /health opens a database connection; the 1 s default timeout fails on a busy node.
           readinessProbe:
             httpGet:
