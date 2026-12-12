@@ -25,7 +25,7 @@ spec:
           command: ["sh", "-c", "until pg_isready -h postgres -p 5432; do sleep 2; done"]
       containers:
         - name: app
-          image: ghcr.io/kassvl/task2-render:latest
+          image: ghcr.io/kassvl/task3-terraform-k8s:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000

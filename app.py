@@ -34,6 +34,10 @@ def get_connection(retries=10, delay=2):
 
 def init_db():
     with get_connection() as conn, conn.cursor() as cur:
+        # Workers and replicas all run this at startup; CREATE TABLE IF NOT EXISTS
+        # is not safe under concurrency, so serialize it with an advisory lock
+        # that is released when the transaction ends.
+        cur.execute("SELECT pg_advisory_xact_lock(7364201)")
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS tasks (

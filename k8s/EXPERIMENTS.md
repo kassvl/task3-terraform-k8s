@@ -34,14 +34,14 @@ On kind the NodePort is mapped to the host, so use `http://localhost:30080` inst
 
 ### Image access
 
-The image is `ghcr.io/kassvl/task2-render:latest`. If pods show `ImagePullBackOff`, the package is still private:
-GitHub -> your profile -> Packages -> `task2-render` -> Package settings -> Change visibility -> Public.
+The image is `ghcr.io/kassvl/task3-terraform-k8s:latest`. If pods show `ImagePullBackOff`, the package is still private:
+GitHub -> your profile -> Packages -> `task3-terraform-k8s` -> Package settings -> Change visibility -> Public.
 
 kind fallback without GHCR:
 
 ```bash
-docker build -t ghcr.io/kassvl/task2-render:latest .
-kind load docker-image ghcr.io/kassvl/task2-render:latest --name pizzawsb
+docker build -t ghcr.io/kassvl/task3-terraform-k8s:latest .
+kind load docker-image ghcr.io/kassvl/task3-terraform-k8s:latest --name pizzawsb
 ```
 
 The manifest uses `imagePullPolicy: IfNotPresent`, so the loaded image is used as is.

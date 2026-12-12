@@ -8,7 +8,7 @@ Flask + PostgreSQL task list, deployed two ways: with Terraform on Render, and o
 | `terraform/` | Render provider, `render_postgres` and `render_web_service`. |
 | `k8s/` | Manifests (`00-`, `10-`, `20-`), `kind-config.yaml`, and `EXPERIMENTS.md`. |
 
-The image is `ghcr.io/kassvl/task2-render:latest`, built by the task2 GitHub Actions workflow. To build it locally: `docker build -t ghcr.io/kassvl/task2-render:latest .`
+The image is `ghcr.io/kassvl/task3-terraform-k8s:latest`, built by the `image` GitHub Actions workflow of this repository. To build it locally: `docker build -t ghcr.io/kassvl/task3-terraform-k8s:latest .`
 
 ## Part 1: Terraform on Render
 
