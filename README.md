@@ -28,9 +28,10 @@ the app uses `psycopg2.extensions.parse_dsn`, which rejects it.
 
 Image repository and tag are variables (`image_url`, `image_tag`).
 
-In-place update demo: after the first apply, change the default of `app_version` in `variables.tf` from `"v1"` to `"v2"`
-(or run `terraform plan -var app_version=v2`). The plan reads `Plan: 0 to add, 1 to change, 0 to destroy.`
-Applying it updates only the `APP_VERSION` env var of `pizzawsb-app`. Finish with `terraform destroy` to remove both resources.
+In-place update demo: after the first apply, rename the database in `main.tf` (`wsbpizza-pgdb` to
+`wsbpizza-pgdb2`). The plan reads `Plan: 0 to add, 1 to change, 0 to destroy.` and only the database changes.
+Changing the web service instead (for example `app_version`) fails on the free plan: Render rejects web service
+updates there with "maintenance mode can only be configured for non-free tier services". Finish with `terraform destroy` to remove both resources.
 
 Never commit `terraform.tfvars` or state files; `terraform/.gitignore` excludes them.
 
