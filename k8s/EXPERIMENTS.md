@@ -7,9 +7,9 @@ Works on Killercoda's two-node kubeadm playground and on local kind. All command
 Killercoda (the repo URL is a placeholder; use wherever you push this repository):
 
 ```bash
-git clone https://github.com/<your-user>/task3-terraform-k8s.git && cd task3-terraform-k8s
+git clone https://github.com/kassvl/task3-terraform-k8s.git && cd task3-terraform-k8s
 # or, without git:
-# for f in 00-namespace 10-postgres 20-app; do curl -fsSLO https://raw.githubusercontent.com/<your-user>/task3-terraform-k8s/main/k8s/$f.yaml; done
+# for f in 00-namespace 10-postgres 20-app; do curl -fsSLO https://raw.githubusercontent.com/kassvl/task3-terraform-k8s/main/k8s/$f.yaml; done
 
 kubectl apply -f k8s/00-namespace.yaml -f k8s/10-postgres.yaml -f k8s/20-app.yaml
 kubectl config set-context --current --namespace=pizzawsb
