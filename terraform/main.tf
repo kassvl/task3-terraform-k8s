@@ -1,5 +1,5 @@
 resource "render_postgres" "db" {
-  name    = "wsbpizza-pgdb"
+  name    = "wsbpizza-pgdb2"
   plan    = "free"
   region  = "frankfurt"
   version = "18"
@@ -26,5 +26,11 @@ resource "render_web_service" "app" {
     DATABASE_URL = { value = render_postgres.db.connection_info.internal_connection_string }
 
     APP_VERSION = { value = var.app_version }
+  }
+
+  # Renaming the database marks its connection string as unknown until apply, which would force a web
+  # service update; Render rejects web service updates on the free plan, and the string itself does not change.
+  lifecycle {
+    ignore_changes = [env_vars["DATABASE_URL"]]
   }
 }
